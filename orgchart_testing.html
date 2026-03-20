@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foxconn — Testing Department Org Chart</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#FFF3E0;min-height:100vh;}
+
+.header{
+  background:linear-gradient(135deg,#E65100 0%,#BF360C 100%);
+  color:#fff;padding:16px 32px;display:flex;align-items:center;
+  justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.35);
+  position:sticky;top:0;z-index:100;
+}
+.header-left h1{font-size:22px;font-weight:800;letter-spacing:.5px;}
+.header-left p{font-size:11px;opacity:.85;margin-top:2px;}
+.btn{
+  padding:9px 18px;border-radius:6px;border:none;cursor:pointer;
+  font-weight:700;font-size:13px;transition:all .2s;
+}
+.btn-export{background:#fff;color:#E65100;}
+.btn-export:hover{background:#ffe8d6;transform:translateY(-1px);}
+
+.legend{
+  display:flex;gap:24px;flex-wrap:wrap;
+  padding:10px 32px;background:#fff;
+  border-bottom:3px solid #E65100;font-size:12px;align-items:center;
+}
+.legend-label{font-weight:700;color:#555;margin-right:4px;}
+.leg{display:flex;align-items:center;gap:6px;}
+.leg-swatch{width:18px;height:18px;border-radius:4px;}
+.sw-dept{background:linear-gradient(135deg,#E65100,#BF360C);}
+.sw-google{background:linear-gradient(135deg,#4285F4,#1a73e8);}
+.sw-shared{background:#fff;border:2px solid #ccc;}
+
+.dept-banner{
+  background:linear-gradient(90deg,#fff8f5,#ffe5cc);
+  border-left:6px solid #E65100;
+  padding:14px 32px;margin:0;
+  display:flex;align-items:center;gap:20px;
+}
+.dept-banner .icon{font-size:36px;}
+.dept-banner h2{font-size:18px;font-weight:800;color:#E65100;}
+.dept-banner p{font-size:12px;color:#888;margin-top:2px;}
+.stat-chips{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;}
+.chip{
+  background:#E65100;color:#fff;font-size:10px;font-weight:700;
+  border-radius:12px;padding:2px 10px;
+}
+
+.chart-outer{overflow:auto;padding:30px;background:#FFF3E0;}
+.chart-inner{position:relative;}
+
+.nc{
+  position:absolute;border-radius:10px;padding:9px 12px;
+  font-size:11.5px;box-shadow:0 3px 12px rgba(0,0,0,.18);
+  transition:transform .15s,box-shadow .15s;cursor:default;
+  overflow:hidden;word-break:break-word;
+}
+.nc:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.28);}
+.nc-name{font-weight:700;font-size:12px;line-height:1.3;}
+.nc-title{font-size:10px;opacity:.82;margin-top:2px;line-height:1.3;}
+.nc-badge{
+  display:inline-block;font-size:7.5px;font-weight:700;
+  background:rgba(255,255,255,.25);border-radius:3px;
+  padding:1px 5px;margin-top:3px;
+}
+.nc-dept{background:linear-gradient(135deg,#E65100,#BF360C);color:#fff;}
+.nc-google{background:linear-gradient(135deg,#4285F4,#1a73e8);color:#fff;}
+.nc-shared{background:#fff;border:2.5px solid #ddd;color:#333;}
+.chart-svg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;}
+
+/* Role key */
+.role-key{
+  margin:0 32px 20px;padding:14px 20px;
+  background:#fff;border-radius:10px;
+  border:2px solid #ffe0cc;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;
+}
+.role-key h3{width:100%;font-size:13px;color:#E65100;font-weight:800;margin-bottom:4px;}
+.role-item{font-size:11px;color:#555;line-height:1.6;}
+.role-item strong{color:#333;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>&#9632; FOXCONN — Testing Department</h1>
+    <p>Org Chart · Confidential</p>
+  </div>
+  <div>
+    <button class="btn btn-export" onclick="exportPPTX()">&#8659; Export to PowerPoint</button>
+  </div>
+</div>
+
+<div class="legend">
+  <span class="legend-label">Legend:</span>
+  <div class="leg"><div class="leg-swatch sw-dept"></div>Department Manager</div>
+  <div class="leg"><div class="leg-swatch sw-google"></div>Google-Only Assigned</div>
+  <div class="leg"><div class="leg-swatch sw-shared"></div>Shared Resource</div>
+</div>
+
+<div class="dept-banner">
+  <div class="icon">🔬</div>
+  <div>
+    <h2>Testing Department</h2>
+    <p>Functional Testing · Failure Analysis · Quality Assurance</p>
+    <div class="stat-chips">
+      <div class="chip">Manager: Scott / Endre</div>
+      <div class="chip">3 Team Members</div>
+      <div class="chip">Shared Resources</div>
+    </div>
+  </div>
+</div>
+
+<div class="role-key">
+  <h3>&#128203; Role Reference</h3>
+  <div class="role-item"><strong>Scott / Endre</strong> — Testing Manager</div>
+  <div class="role-item"><strong>Joe Evans</strong> — Test Assistant Manager</div>
+  <div class="role-item"><strong>Chris / Rishon Michael</strong> — Test Technician</div>
+  <div class="role-item"><strong>William Smith</strong> — FA (Failure Analysis) Engineer</div>
+</div>
+
+<div class="chart-outer" id="chartOuter">
+  <div class="chart-inner" id="chartInner"></div>
+</div>
+
+<script>
+// ── Org data: Testing dept only ───────────────────────────────────────────────
+const TESTING = {
+  name:'Scott / Endre',
+  title:'Testing Manager',
+  dept:'Testing',
+  type:'dept',
+  children:[
+    {
+      name:'Joe Evans',
+      title:'Test Assistant Manager',
+      type:'shared',
+      children:[
+        { name:'Chris / Rishon Michael', title:'Test Technician', type:'shared' },
+        { name:'William Smith', title:'FA Engineer', type:'shared' }
+      ]
+    }
+  ]
+};
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+const NW=180, NH=66, LH=120, GAP=40, PAD=70;
+
+function subtreeW(n){
+  if(!n.children||!n.children.length) return NW;
+  return n.children.reduce((a,c)=>a+subtreeW(c)+GAP,0)-GAP;
+}
+function assignPos(n,left,top){
+  n._y=top;
+  if(!n.children||!n.children.length){n._x=left;return;}
+  let cx=left;
+  n.children.forEach(c=>{assignPos(c,cx,top+LH);cx+=subtreeW(c)+GAP;});
+  n._x=(n.children[0]._x+n.children[n.children.length-1]._x)/2;
+}
+function flatten(n,arr=[]){arr.push(n);if(n.children)n.children.forEach(c=>flatten(c,arr));return arr;}
+
+function render(root){
+  assignPos(root,PAD,PAD);
+  const nodes=flatten(root);
+  const W=Math.max(...nodes.map(n=>n._x))+NW+PAD*2;
+  const H=Math.max(...nodes.map(n=>n._y))+NH+PAD*2;
+
+  const inner=document.getElementById('chartInner');
+  inner.style.width=W+'px'; inner.style.height=H+'px';
+
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width',W);svg.setAttribute('height',H);
+  svg.classList.add('chart-svg');
+  inner.appendChild(svg);
+
+  // Draw gradient defs
+  const defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
+  const grad=document.createElementNS('http://www.w3.org/2000/svg','linearGradient');
+  grad.setAttribute('id','lineGrad');
+  grad.setAttribute('x1','0%');grad.setAttribute('y1','0%');grad.setAttribute('x2','100%');grad.setAttribute('y2','100%');
+  [['0%','#E65100'],['100%','#FF8F00']].forEach(([off,col])=>{
+    const s=document.createElementNS('http://www.w3.org/2000/svg','stop');
+    s.setAttribute('offset',off);s.setAttribute('stop-color',col);s.setAttribute('stop-opacity','.6');
+    grad.appendChild(s);
+  });
+  defs.appendChild(grad);svg.appendChild(defs);
+
+  nodes.forEach(n=>{
+    if(!n.children||!n.children.length) return;
+    const px=n._x+NW/2, py=n._y+NH;
+    const midY=py+(LH-NH)/2;
+    line(svg,px,py,px,midY,'url(#lineGrad)');
+    if(n.children.length>1){
+      line(svg,n.children[0]._x+NW/2,midY,n.children[n.children.length-1]._x+NW/2,midY,'url(#lineGrad)');
+    }
+    n.children.forEach(c=>line(svg,c._x+NW/2,midY,c._x+NW/2,c._y,'url(#lineGrad)'));
+  });
+
+  nodes.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='nc nc-'+n.type;
+    d.style.left=n._x+'px';d.style.top=n._y+'px';
+    d.style.width=NW+'px';d.style.minHeight=NH+'px';
+    let h=`<div class="nc-name">${n.name}</div>`;
+    if(n.title)h+=`<div class="nc-title">${n.title}</div>`;
+    if(n.dept)h+=`<div class="nc-badge">&#9632; ${n.dept} Dept</div>`;
+    d.innerHTML=h;
+    inner.appendChild(d);
+  });
+}
+
+function line(svg,x1,y1,x2,y2,stroke){
+  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',x1);l.setAttribute('y1',y1);
+  l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+  l.setAttribute('stroke',stroke||'#E65100');l.setAttribute('stroke-width','2.5');
+  l.setAttribute('stroke-linecap','round');
+  svg.appendChild(l);
+}
+
+render(TESTING);
+
+// ── PowerPoint Export ─────────────────────────────────────────────────────────
+async function exportPPTX(){
+  const btn=document.querySelector('.btn-export');
+  btn.textContent='⏳ Generating…';btn.disabled=true;
+
+  try{
+    const pptx=new PptxGenJS();
+    pptx.layout='LAYOUT_WIDE';
+    pptx.title='Foxconn Testing Department Org Chart';
+    pptx.author='Foxconn';
+
+    // ── Slide 1: Cover ──────────────────────────────────────────────────────
+    const s1=pptx.addSlide();
+    s1.background={color:'E65100'};
+    s1.addShape(pptx.ShapeType.rect,{x:0,y:5.8,w:13.33,h:1.7,fill:{color:'BF360C'},line:{color:'BF360C',width:0}});
+    s1.addText('FOXCONN',{x:.5,y:.8,w:12.33,h:1.1,fontSize:54,bold:true,color:'FFFFFF',align:'center',fontFace:'Segoe UI'});
+    s1.addText('Testing Department',{x:.5,y:2.1,w:12.33,h:.9,fontSize:32,color:'FFE0CC',align:'center',bold:true});
+    s1.addText('Organization Chart',{x:.5,y:3.1,w:12.33,h:.6,fontSize:20,color:'FFCCAA',align:'center'});
+    s1.addText('Functional Testing · Failure Analysis · Quality Assurance',{x:.5,y:3.8,w:12.33,h:.5,fontSize:13,color:'FFD0B0',align:'center',italic:true});
+    s1.addText('CONFIDENTIAL',{x:.5,y:6.1,w:12.33,h:.4,fontSize:11,color:'FFB088',align:'center',bold:true});
+
+    // ── Slide 2: Full Department Org Chart ──────────────────────────────────
+    const s2=pptx.addSlide();
+    s2.background={color:'FFF8F5'};
+
+    // Header band
+    s2.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.33,h:1.05,fill:{color:'E65100'},line:{color:'E65100',width:0}});
+    s2.addText('Testing Department — Organization Chart',{x:.3,y:.05,w:9,h:.55,fontSize:22,bold:true,color:'FFFFFF',fontFace:'Segoe UI'});
+    s2.addText('Manager: Scott / Endre',{x:.3,y:.58,w:9,h:.38,fontSize:12,color:'FFE0CC'});
+
+    // Legend chips top-right
+    s2.addShape(pptx.ShapeType.roundRect,{x:10.5,y:.1,w:1.6,h:.35,fill:{color:'E65100'},line:{color:'E65100',width:0},rectRadius:.05});
+    s2.addText('Dept. Manager',{x:10.5,y:.1,w:1.6,h:.35,fontSize:7.5,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+    s2.addShape(pptx.ShapeType.roundRect,{x:10.5,y:.55,w:1.6,h:.35,fill:{color:'FFFFFF'},line:{color:'AAAAAA',width:.5},rectRadius:.05});
+    s2.addText('Shared Resource',{x:10.5,y:.55,w:1.6,h:.35,fontSize:7.5,color:'333333',align:'center',valign:'middle'});
+
+    // ── Draw org chart boxes on s2 ──────────────────────────────────────────
+    const SW=13.33;
+    const BW=2.4, BH=.80, CONN=.30, VGAP=.70;
+    const mgr_x=(SW-BW)/2, mgr_y=1.25;
+
+    // Manager
+    addBox(s2,pptx,'Scott / Endre','Testing Manager',mgr_x,mgr_y,BW,BH,'dept','E65100');
+    s2.addShape(pptx.ShapeType.line,{x:mgr_x+BW/2,y:mgr_y+BH,w:0,h:CONN,line:{color:'E65100',width:2}});
+
+    // Joe Evans (level 2)
+    const joe_x=(SW-BW)/2, joe_y=mgr_y+BH+CONN+.1;
+    addBox(s2,pptx,'Joe Evans','Test Assistant Manager',joe_x,joe_y,BW,BH,'shared','E65100');
+    s2.addShape(pptx.ShapeType.line,{x:joe_x+BW/2,y:joe_y+BH,w:0,h:CONN,line:{color:'CC6600',width:1.5}});
+
+    // Level 3: Chris and William
+    const L3=[
+      {name:'Chris / Rishon Michael',title:'Test Technician',type:'shared'},
+      {name:'William Smith',title:'FA Engineer',type:'shared'},
+    ];
+    const L3_BW=2.6, L3_BH=.75;
+    const L3_total=L3.length*L3_BW+(L3.length-1)*.3;
+    const L3_startX=(SW-L3_total)/2;
+    const L3_y=joe_y+BH+CONN+.1;
+    const junc_y=joe_y+BH+CONN;
+
+    // Horizontal junction
+    s2.addShape(pptx.ShapeType.line,{
+      x:L3_startX+L3_BW/2,y:junc_y,
+      w:(L3.length-1)*(L3_BW+.3),h:0,
+      line:{color:'CC6600',width:1.5}
+    });
+
+    L3.forEach((p,i)=>{
+      const px=L3_startX+i*(L3_BW+.3);
+      s2.addShape(pptx.ShapeType.line,{x:px+L3_BW/2,y:junc_y,w:0,h:L3_y-junc_y,line:{color:'CC6600',width:1.5}});
+      addBox(s2,pptx,p.name,p.title,px,L3_y,L3_BW,L3_BH,p.type,'E65100');
+    });
+
+    // ── Slide 3: Roles & Responsibilities ──────────────────────────────────
+    const s3=pptx.addSlide();
+    s3.background={color:'FFFFFF'};
+    s3.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.33,h:1.0,fill:{color:'E65100'},line:{color:'E65100',width:0}});
+    s3.addText('Testing Department — Roles & Responsibilities',{x:.3,y:.12,w:12.5,h:.75,fontSize:22,bold:true,color:'FFFFFF',fontFace:'Segoe UI'});
+
+    const roles=[
+      {name:'Scott / Endre',role:'Testing Manager',resp:'Overall testing strategy, team leadership, cross-functional coordination, KPI reporting to senior management.'},
+      {name:'Joe Evans',role:'Test Assistant Manager',resp:'Day-to-day test operations management, scheduling, test coverage planning, direct supervision of test and FA staff.'},
+      {name:'Chris / Rishon Michael',role:'Test Technician',resp:'Execute functional test procedures, log results, identify failures, escalate to FA Engineer or management.'},
+      {name:'William Smith',role:'FA Engineer (Failure Analysis)',resp:'Investigate and root-cause product failures, produce FA reports, feed findings back to engineering and production.'},
+    ];
+
+    roles.forEach((r,i)=>{
+      const y=1.2+i*1.5;
+      const isEven=i%2===0;
+      s3.addShape(pptx.ShapeType.roundRect,{x:.3,y,w:12.73,h:1.3,fill:{color:isEven?'FFF3E0':'FFF8F0'},line:{color:'F0C090',width:.5},rectRadius:.08});
+      s3.addShape(pptx.ShapeType.roundRect,{x:.3,y,w:.18,h:1.3,fill:{color:'E65100'},line:{color:'E65100',width:0},rectRadius:.04});
+      s3.addText(r.name,{x:.6,y:y+.1,w:3.5,h:.45,fontSize:12,bold:true,color:'BF360C'});
+      s3.addText(r.role,{x:.6,y:y+.5,w:3.5,h:.35,fontSize:10,color:'666666',italic:true});
+      s3.addText(r.resp,{x:4.3,y:y+.12,w:8.5,h:1.05,fontSize:10,color:'333333',wrap:true,valign:'middle'});
+    });
+
+    // ── Slide 4: Team Contact Summary ───────────────────────────────────────
+    const s4=pptx.addSlide();
+    s4.background={color:'F5F5F5'};
+    s4.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.33,h:1.0,fill:{color:'BF360C'},line:{color:'BF360C',width:0}});
+    s4.addText('Testing Department — Team Summary',{x:.3,y:.12,w:12.5,h:.75,fontSize:22,bold:true,color:'FFFFFF',fontFace:'Segoe UI'});
+    s4.addText('All team members are shared resources',{x:.3,y:1.15,w:12.5,h:.35,fontSize:12,color:'666666',italic:true});
+
+    const summary=[
+      ['Name','Role','Resource Type','Reports To'],
+      ['Scott / Endre','Testing Manager','Shared','Facility GM'],
+      ['Joe Evans','Test Assistant Manager','Shared','Scott / Endre'],
+      ['Chris / Rishon Michael','Test Technician','Shared','Joe Evans'],
+      ['William Smith','FA Engineer','Shared','Joe Evans'],
+    ];
+
+    const tStartY=1.6;
+    const colW=[3.2,3.0,2.4,2.5];
+    const rowH=.7;
+    let curX=.4;
+
+    summary.forEach((row,ri)=>{
+      let cx=curX;
+      row.forEach((cell,ci)=>{
+        const isHeader=ri===0;
+        s4.addShape(pptx.ShapeType.rect,{
+          x:cx,y:tStartY+ri*rowH,w:colW[ci],h:rowH,
+          fill:{color:isHeader?'E65100':'FFFFFF'},
+          line:{color:'DDDDDD',width:.5}
+        });
+        s4.addText(cell,{
+          x:cx+.06,y:tStartY+ri*rowH,w:colW[ci]-.12,h:rowH,
+          fontSize:isHeader?10:9.5,bold:isHeader,
+          color:isHeader?'FFFFFF':'333333',
+          valign:'middle',wrap:true
+        });
+        cx+=colW[ci];
+      });
+    });
+
+    await pptx.writeFile({fileName:'Foxconn_Testing_OrgChart.pptx'});
+  }catch(e){
+    alert('Export failed: '+e.message);
+    console.error(e);
+  }finally{
+    btn.textContent='↙ Export to PowerPoint';btn.disabled=false;
+  }
+}
+
+function addBox(slide,pptx,name,title,x,y,w,h,type,deptColor){
+  const styles={
+    dept:{fill:deptColor||'E65100',text:'FFFFFF',line:deptColor||'E65100'},
+    google:{fill:'4285F4',text:'FFFFFF',line:'4285F4'},
+    shared:{fill:'FFFFFF',text:'222222',line:'CCCCCC'},
+  };
+  const s=styles[type]||styles.shared;
+  slide.addShape(pptx.ShapeType.roundRect,{
+    x,y,w,h,
+    fill:{color:s.fill},
+    line:{color:s.line,width:type==='shared'?.75:1},
+    rectRadius:.08
+  });
+  slide.addText(name,{x:x+.07,y:y+.05,w:w-.14,h:h*.52,fontSize:10,bold:true,color:s.text,wrap:true,valign:'top'});
+  if(title){
+    slide.addText(title,{x:x+.07,y:y+h*.52,w:w-.14,h:h*.42,fontSize:8.5,color:s.text,wrap:true,valign:'top',italic:type==='open'});
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foxconn Facility — Full Org Chart</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh;}
+
+.header{
+  background:linear-gradient(135deg,#e8001d 0%,#9b0015 100%);
+  color:#fff;padding:16px 32px;display:flex;align-items:center;
+  justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.35);
+  position:sticky;top:0;z-index:100;
+}
+.header-left h1{font-size:22px;font-weight:800;letter-spacing:.5px;}
+.header-left p{font-size:11px;opacity:.85;margin-top:2px;}
+.header-right{display:flex;align-items:center;gap:12px;}
+.btn{
+  padding:9px 18px;border-radius:6px;border:none;cursor:pointer;
+  font-weight:700;font-size:13px;transition:all .2s;
+}
+.btn-export{background:#fff;color:#e8001d;}
+.btn-export:hover{background:#ffe0e3;transform:translateY(-1px);}
+
+.legend{
+  display:flex;gap:24px;flex-wrap:wrap;
+  padding:10px 32px;background:#fff;
+  border-bottom:3px solid #e8001d;font-size:12px;align-items:center;
+}
+.legend-label{font-weight:700;color:#555;margin-right:4px;}
+.leg{display:flex;align-items:center;gap:6px;}
+.leg-swatch{width:18px;height:18px;border-radius:4px;}
+.sw-root{background:linear-gradient(135deg,#e8001d,#9b0015);}
+.sw-dept{background:linear-gradient(135deg,#1a1a2e,#2d2d6e);}
+.sw-google{background:linear-gradient(135deg,#4285F4,#1a73e8);}
+.sw-shared{background:#fff;border:2px solid #ccc;}
+.sw-open{background:#f5f5f5;border:2px dashed #bbb;}
+
+.chart-outer{overflow:auto;padding:30px;background:#f0f2f5;}
+.chart-inner{position:relative;}
+
+/* Node cards */
+.nc{
+  position:absolute;border-radius:9px;padding:8px 10px;
+  font-size:11px;box-shadow:0 2px 10px rgba(0,0,0,.18);
+  transition:transform .15s,box-shadow .15s;cursor:default;
+  overflow:hidden;word-break:break-word;
+}
+.nc:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.28);}
+.nc-name{font-weight:700;font-size:11px;line-height:1.3;}
+.nc-title{font-size:9.5px;opacity:.82;margin-top:2px;line-height:1.3;}
+.nc-badge{
+  display:inline-block;font-size:7.5px;font-weight:700;
+  background:rgba(255,255,255,.25);border-radius:3px;
+  padding:1px 5px;margin-top:3px;
+}
+.nc-root{background:linear-gradient(135deg,#e8001d,#9b0015);color:#fff;}
+.nc-google{background:linear-gradient(135deg,#4285F4,#1a73e8);color:#fff;}
+.nc-shared{background:#fff;border:2px solid #ddd;color:#333;}
+.nc-open{background:#f5f5f5;border:2px dashed #bbb;color:#777;}
+
+.chart-svg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>&#9632; FOXCONN — Facility Organization Chart</h1>
+    <p>Full Facility · All Departments · Confidential</p>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-export" onclick="exportPPTX()">&#8659; Export to PowerPoint</button>
+  </div>
+</div>
+
+<div class="legend">
+  <span class="legend-label">Legend:</span>
+  <div class="leg"><div class="leg-swatch sw-root"></div>Facility Root</div>
+  <div class="leg"><div class="leg-swatch sw-dept"></div>Department Manager</div>
+  <div class="leg"><div class="leg-swatch sw-google"></div>Google-Only Assigned</div>
+  <div class="leg"><div class="leg-swatch sw-shared"></div>Shared Resource</div>
+  <div class="leg"><div class="leg-swatch sw-open"></div>Open / Hiring</div>
+</div>
+
+<div class="chart-outer" id="chartOuter">
+  <div class="chart-inner" id="chartInner"></div>
+</div>
+
+<script>
+// ── Department colours (hex, no #) ──────────────────────────────────────────
+const DC = {
+  Engineering:'1565C0', Production:'2E7D32', Testing:'E65100',
+  Facilities:'4E342E', Quality:'6A1B9A', EHS:'00838F',
+  Security:'37474F', Materials:'B71C1C', Logistics:'BF360C',
+  HR:'AD1457', IT:'283593', Programs:'00695C'
+};
+
+// ── Org data ─────────────────────────────────────────────────────────────────
+const ORG = {
+  name:'Foxconn Facility', title:'Full Organization', type:'root',
+  children:[
+    { name:'Zamir', title:'Engineering Manager', dept:'Engineering', type:'dept',
+      children:[
+        { name:'Harsh / Devidatta Gajawada', title:'Product / Process Engineer', type:'shared' },
+        { name:'Dylan Mazzard', title:'Manufacturing Tech', type:'shared' }
+      ]
+    },
+    { name:'Christian', title:'Production Manager', dept:'Production', type:'dept',
+      children:[
+        { name:'Markus Pedraza', title:'Junior Production Manager', type:'shared' },
+        { name:'Farhan Iqbal', title:'Shift Lead', type:'shared' }
+      ]
+    },
+    { name:'Scott / Endre', title:'Testing Manager', dept:'Testing', type:'dept',
+      children:[
+        { name:'Joe Evans', title:'Test Assistant Manager', type:'shared',
+          children:[
+            { name:'Chris / Rishon Michael', title:'Test', type:'shared' },
+            { name:'William Smith', title:'FA Engineer', type:'shared' }
+          ]
+        }
+      ]
+    },
+    { name:'Richard', title:'Facilities Manager', dept:'Facilities', type:'dept',
+      children:[
+        { name:'Eric Contreras', title:'Mechatronics Engineer', type:'shared' },
+        { name:'Andres Brasher', title:'Sr Automation Engineer', type:'shared' },
+        { name:'Amariah', title:'Facilities Admin', type:'shared' },
+        { name:'Open (1)', title:'Electrical / Mechanical Eng.', type:'open' },
+        { name:'Open (1)', title:'Automation Engineer', type:'open' },
+        { name:'Open (1)', title:'Mechatronics Engineer', type:'open' },
+        { name:'Open (12)', title:'Maintenance Technicians', type:'open' }
+      ]
+    },
+    { name:'Lewis', title:'Quality Manager', dept:'Quality', type:'dept',
+      children:[
+        { name:'Adam Safranyos', title:'Quality', type:'shared' },
+        { name:'Hugo Ham', title:'Quality (Needs Approval)', type:'shared' },
+        { name:'Aaditya Agrawal / Rahul Megharaj / Kiran Kumar Raparthi', title:'Quality Engineers', type:'shared' },
+        { name:'Jose Castellanos', title:'Training Specialist', type:'shared' },
+        { name:'Trainer (2)', title:'Trainer', type:'open' },
+        { name:'Joshua Davis', title:'RMA Admin', type:'shared' },
+        { name:'RMA Asst. QE (1)', title:'RMA Assistant Quality Eng.', type:'open' }
+      ]
+    },
+    { name:'Kalvin', title:'EHS Manager', dept:'EHS', type:'dept',
+      children:[
+        { name:'Open (1)', title:'EHS Engineer', type:'open' },
+        { name:'Open (1)', title:'EHS Technician', type:'open' }
+      ]
+    },
+    { name:'Mate', title:'Security Manager', dept:'Security', type:'dept',
+      children:[
+        { name:'Jimmie Coates', title:'Security Supervisor', type:'shared' },
+        { name:'Shared: CCTV (3) / Admin (1)', title:'Security Operations', type:'shared' },
+        { name:'William Keaton', title:'Security Specialist', type:'shared' }
+      ]
+    },
+    { name:'Bin', title:'Materials Manager', dept:'Materials', type:'dept',
+      children:[
+        { name:'Jane Zhang', title:'Senior Buyer', type:'shared' },
+        { name:'Christine Chou', title:'Senior Buyer', type:'shared' },
+        { name:'Jiafeng Reyes', title:'Buyer', type:'google' }
+      ]
+    },
+    { name:'Adil', title:'Logistics Manager', dept:'Logistics', type:'dept',
+      children:[
+        { name:'Hiring (2)', title:'Logistics Specialist', type:'open' },
+        { name:'Kelli Nunez', title:'Logistics', type:'shared' },
+        { name:'Open (1)', title:'Logistics Admin', type:'open' },
+        { name:'Open (1)', title:'Inventory Clerk', type:'open' }
+      ]
+    },
+    { name:'Paula', title:'HR Manager', dept:'HR', type:'dept',
+      children:[
+        { name:'Travis', title:'HR', type:'shared' },
+        { name:'11+ Shared', title:'HR Resources', type:'shared' }
+      ]
+    },
+    { name:'Eber', title:'IT Manager', dept:'IT', type:'dept',
+      children:[
+        { name:'Open (3)', title:'Software Engineers', type:'open' },
+        { name:'Open (4)', title:'Support Technicians', type:'open' },
+        { name:'Open (1)', title:'Network Engineer', type:'open' },
+        { name:'Open (1)', title:'System Engineer', type:'open' },
+        { name:'Open (2)', title:'IT Project Manager', type:'open' }
+      ]
+    },
+    { name:'Quamruz Zaman', title:'Program Manager', dept:'Programs', type:'dept',
+      children:[]
+    }
+  ]
+};
+
+// ── Layout constants ──────────────────────────────────────────────────────────
+const NW = 162, NH = 62, LH = 108, GAP = 18, PAD = 50;
+
+function subtreeW(n) {
+  if (!n.children || !n.children.length) return NW;
+  const sum = n.children.reduce((a,c)=>a+subtreeW(c)+GAP,0);
+  return sum - GAP;
+}
+
+function assignPos(n, left, top) {
+  n._y = top;
+  if (!n.children || !n.children.length) { n._x = left; return; }
+  let cx = left;
+  n.children.forEach(c=>{ assignPos(c,cx,top+LH); cx+=subtreeW(c)+GAP; });
+  n._x = (n.children[0]._x + n.children[n.children.length-1]._x) / 2;
+}
+
+function flatten(n, arr=[]) {
+  arr.push(n);
+  if (n.children) n.children.forEach(c=>flatten(c,arr));
+  return arr;
+}
+
+function render(root) {
+  assignPos(root, PAD, PAD);
+  const nodes = flatten(root);
+  const W = Math.max(...nodes.map(n=>n._x)) + NW + PAD;
+  const H = Math.max(...nodes.map(n=>n._y)) + NH + PAD;
+
+  const inner = document.getElementById('chartInner');
+  inner.style.width = W+'px';
+  inner.style.height = H+'px';
+
+  // SVG for connectors
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  svg.classList.add('chart-svg');
+  inner.appendChild(svg);
+
+  nodes.forEach(n=>{
+    if (!n.children || !n.children.length) return;
+    const px = n._x+NW/2, py = n._y+NH;
+    const midY = py + (LH-NH)/2;
+    line(svg, px, py, px, midY);
+    if (n.children.length>1) {
+      line(svg, n.children[0]._x+NW/2, midY, n.children[n.children.length-1]._x+NW/2, midY);
+    }
+    n.children.forEach(c=>{ line(svg,c._x+NW/2,midY,c._x+NW/2,c._y); });
+  });
+
+  // Nodes
+  nodes.forEach(n=>{
+    const d = document.createElement('div');
+    d.className = 'nc nc-'+n.type;
+    d.style.left=n._x+'px'; d.style.top=n._y+'px';
+    d.style.width=NW+'px'; d.style.minHeight=NH+'px';
+    if (n.type==='dept') {
+      const c=DC[n.dept]||'333333';
+      d.style.background=`linear-gradient(135deg,#${c},#${darken(c)})`;
+      d.style.color='#fff';
+    }
+    let h = `<div class="nc-name">${n.name}</div>`;
+    if (n.title) h+=`<div class="nc-title">${n.title}</div>`;
+    if (n.type==='google') h+=`<div class="nc-badge">&#9733; Google Only</div>`;
+    if (n.dept&&n.type==='dept') h+=`<div class="nc-badge">${n.dept}</div>`;
+    d.innerHTML=h;
+    inner.appendChild(d);
+  });
+}
+
+function line(svg,x1,y1,x2,y2){
+  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',x1);l.setAttribute('y1',y1);
+  l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+  l.setAttribute('stroke','#aaa');l.setAttribute('stroke-width','2');
+  svg.appendChild(l);
+}
+
+function darken(hex){
+  let r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);
+  r=Math.max(0,r-40);g=Math.max(0,g-40);b=Math.max(0,b-40);
+  return [r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+render(ORG);
+
+// ── PowerPoint Export ─────────────────────────────────────────────────────────
+async function exportPPTX(){
+  const btn=document.querySelector('.btn-export');
+  btn.textContent='⏳ Generating…';btn.disabled=true;
+
+  try{
+    const pptx=new PptxGenJS();
+    pptx.layout='LAYOUT_WIDE';
+    pptx.title='Foxconn Facility Org Chart';
+    pptx.subject='Organization Chart';
+    pptx.author='Foxconn';
+
+    // ── Slide 1: Title ──────────────────────────────────────────────────────
+    const s1=pptx.addSlide();
+    s1.background={color:'E8001D'};
+    s1.addShape(pptx.ShapeType.rect,{x:0,y:5.8,w:13.33,h:1.7,fill:{color:'9B0015'},line:{color:'9B0015',width:0}});
+    s1.addText('FOXCONN',{x:.5,y:1.2,w:12.33,h:1.2,fontSize:54,bold:true,color:'FFFFFF',align:'center',fontFace:'Segoe UI'});
+    s1.addText('Facility Organization Chart',{x:.5,y:2.6,w:12.33,h:.8,fontSize:28,color:'FFCCCC',align:'center',fontFace:'Segoe UI'});
+    s1.addText('Full Facility · All Departments',{x:.5,y:3.5,w:12.33,h:.5,fontSize:16,color:'FFB0B0',align:'center'});
+    s1.addText('CONFIDENTIAL',{x:.5,y:6,w:12.33,h:.5,fontSize:12,color:'FFAAAA',align:'center',bold:true});
+    s1.addText('★ Google-Only  |  □ Shared Resource  |  ⬚ Open/Hiring',{x:.5,y:6.6,w:12.33,h:.4,fontSize:10,color:'FFDDDD',align:'center'});
+
+    // ── Slide 2: Dept Overview ──────────────────────────────────────────────
+    const s2=pptx.addSlide();
+    s2.background={color:'F8F8F8'};
+    s2.addShape(pptx.ShapeType.rect,{x:0,y:0,w:13.33,h:1.1,fill:{color:'E8001D'},line:{color:'E8001D',width:0}});
+    s2.addText('Department Overview',{x:.3,y:.1,w:12,h:.9,fontSize:26,bold:true,color:'FFFFFF',fontFace:'Segoe UI'});
+    const depts=ORG.children;
+    const cols=4,rows=Math.ceil(depts.length/cols);
+    const bw=3.0,bh=1.1,hg=0.13,vg=0.15;
+    const startX=(13.33-cols*(bw+hg)+hg)/2;
+    const startY=1.35;
+    depts.forEach((d,i)=>{
+      const col=i%cols,row=Math.floor(i/cols);
+      const x=startX+col*(bw+hg),y=startY+row*(bh+vg);
+      const c=DC[d.dept]||'333333';
+      s2.addShape(pptx.ShapeType.roundRect,{x,y,w:bw,h:bh,fill:{color:c},line:{color:c,width:0},rectRadius:.08});
+      s2.addText(d.dept,{x:x+.08,y:y+.05,w:bw-.16,h:.45,fontSize:14,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+      s2.addText(d.name,{x:x+.08,y:y+.5,w:bw-.16,h:.35,fontSize:11,color:'FFEEEE',align:'center',valign:'middle'});
+      s2.addText(`${d.children.length} direct report(s)`,{x:x+.08,y:y+.8,w:bw-.16,h:.25,fontSize:9,color:'FFD0D0',align:'center'});
+    });
+
+    // ── One slide per department ────────────────────────────────────────────
+    for(const dept of ORG.children){
+      addDeptSlide(pptx,dept);
+    }
+
+    await pptx.writeFile({fileName:'Foxconn_Full_OrgChart.pptx'});
+  }catch(e){
+    alert('Export failed: '+e.message);
+    console.error(e);
+  }finally{
+    btn.textContent='↙ Export to PowerPoint';btn.disabled=false;
+  }
+}
+
+function addDeptSlide(pptx,dept){
+  const slide=pptx.addSlide();
+  const SW=13.33,SH=7.5,HH=1.0;
+  const c=DC[dept.dept]||'333333';
+
+  // Header
+  slide.addShape(pptx.ShapeType.rect,{x:0,y:0,w:SW,h:HH,fill:{color:c},line:{color:c,width:0}});
+  slide.addText(dept.dept+' Department',{x:.3,y:.05,w:8.5,h:.55,fontSize:22,bold:true,color:'FFFFFF',fontFace:'Segoe UI'});
+  slide.addText('Manager: '+dept.name,{x:.3,y:.55,w:8.5,h:.4,fontSize:13,color:'FFEEEE'});
+
+  // Legend chips (header right)
+  slide.addShape(pptx.ShapeType.roundRect,{x:10.6,y:.1,w:1.5,h:.35,fill:{color:'4285F4'},line:{color:'4285F4',width:0},rectRadius:.05});
+  slide.addText('★ Google Only',{x:10.6,y:.1,w:1.5,h:.35,fontSize:8,bold:true,color:'FFFFFF',align:'center',valign:'middle'});
+  slide.addShape(pptx.ShapeType.roundRect,{x:10.6,y:.55,w:1.5,h:.35,fill:{color:'FFFFFF'},line:{color:'AAAAAA',width:.5},rectRadius:.05});
+  slide.addText('Shared',{x:10.6,y:.55,w:1.5,h:.35,fontSize:8,color:'333333',align:'center',valign:'middle'});
+
+  const BW=2.1,BH=.72,CONN=.28,VGAP=.55;
+
+  // Manager box (centered)
+  const mgrX=(SW-BW)/2, mgrY=HH+.28;
+  drawBox(slide,pptx,dept.name,dept.dept+' Manager',mgrX,mgrY,BW,BH,'dept',c);
+
+  const children=dept.children||[];
+  if(!children.length) return;
+
+  const juncY=mgrY+BH+CONN;
+  // Vertical from manager
+  slide.addShape(pptx.ShapeType.line,{x:mgrX+BW/2,y:mgrY+BH,w:0,h:CONN,line:{color:'999999',width:1.5}});
+
+  // Child row layout
+  const maxPerRow=Math.min(children.length,6);
+  const totalW=maxPerRow*BW+(maxPerRow-1)*.18;
+  const cstartX=(SW-totalW)/2;
+  const childY=juncY+CONN*.2;
+
+  // Horizontal junction
+  if(children.length>1){
+    const fc=cstartX+BW/2;
+    const lc=cstartX+(Math.min(children.length,maxPerRow)-1)*(BW+.18)+BW/2;
+    slide.addShape(pptx.ShapeType.line,{x:fc,y:juncY,w:lc-fc,h:0,line:{color:'999999',width:1.5}});
+  }
+
+  children.slice(0,maxPerRow).forEach((child,i)=>{
+    const cx=cstartX+i*(BW+.18);
+    // Vert to child
+    slide.addShape(pptx.ShapeType.line,{x:cx+BW/2,y:juncY,w:0,h:childY-juncY+CONN*.2,line:{color:'999999',width:1.5}});
+    drawBox(slide,pptx,child.name,child.title,cx,childY,BW,BH,child.type,c);
+
+    // Sub-children (level 3)
+    if(child.children&&child.children.length){
+      const gc=child.children;
+      const gBW=1.7,gBH=.65,gConn=.22;
+      const gJuncY=childY+BH+gConn;
+      slide.addShape(pptx.ShapeType.line,{x:cx+BW/2,y:childY+BH,w:0,h:gConn,line:{color:'AAAAAA',width:1.5}});
+      const gTW=gc.length*gBW+(gc.length-1)*.14;
+      const gStartX=cx+BW/2-gTW/2;
+      if(gc.length>1){
+        slide.addShape(pptx.ShapeType.line,{x:gStartX+gBW/2,y:gJuncY,w:(gc.length-1)*(gBW+.14),h:0,line:{color:'AAAAAA',width:1.5}});
+      }
+      gc.forEach((grand,j)=>{
+        const gx=gStartX+j*(gBW+.14);
+        slide.addShape(pptx.ShapeType.line,{x:gx+gBW/2,y:gJuncY,w:0,h:.22,line:{color:'AAAAAA',width:1.5}});
+        drawBox(slide,pptx,grand.name,grand.title,gx,gJuncY+.22,gBW,gBH,grand.type,c);
+      });
+    }
+  });
+
+  // Overflow note
+  if(children.length>maxPerRow){
+    slide.addText(`+ ${children.length-maxPerRow} additional team member(s) — see full chart`,
+      {x:.3,y:SH-.4,w:SW-.6,h:.3,fontSize:9,color:'888888',italic:true});
+  }
+}
+
+function drawBox(slide,pptx,name,title,x,y,w,h,type,deptColor){
+  const styles={
+    root:{fill:'E8001D',text:'FFFFFF',line:'E8001D'},
+    dept:{fill:deptColor||'1A1A2E',text:'FFFFFF',line:deptColor||'1A1A2E'},
+    google:{fill:'4285F4',text:'FFFFFF',line:'4285F4'},
+    shared:{fill:'FFFFFF',text:'222222',line:'CCCCCC'},
+    open:{fill:'F5F5F5',text:'666666',line:'BBBBBB'},
+  };
+  const s=styles[type]||styles.shared;
+  slide.addShape(pptx.ShapeType.roundRect,{
+    x,y,w,h,
+    fill:{color:s.fill},
+    line:{color:s.line,width:type==='open'?.75:1},
+    rectRadius:.07
+  });
+  const nameH=h*.54,titleH=h*.38;
+  slide.addText(name,{x:x+.06,y:y+.04,w:w-.12,h:nameH,fontSize:9.5,bold:true,color:s.text,wrap:true,valign:'top'});
+  if(title){
+    slide.addText(title,{x:x+.06,y:y+nameH,w:w-.12,h:titleH,fontSize:7.5,color:s.text,wrap:true,valign:'top',italic:type==='open'});
+  }
+  if(type==='google'){
+    slide.addText('★ Google',{x:x+.06,y:y+h-.18,w:w-.12,h:.18,fontSize:7,color:'D0E8FF',bold:true});
+  }
+}
+</script>
+</body>
+</html>
